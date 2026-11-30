@@ -1,0 +1,55 @@
+/* Dark Demon Xbox skin — Gamepad Viewer 2 Beta
+   Artwork: repository PNG supplied by the user.
+*/
+.controller.edit {
+  position: relative;
+  isolation: isolate;
+  background: #080809;
+  border-radius: 18px;
+  filter: drop-shadow(0 0 12px rgba(255, 0, 25, .42));
+}
+
+/* Full-controller artwork layer */
+.controller.edit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("https://raw.githubusercontent.com/gkredneck/demon-2/main/a_dark_dramatic_digital_render_of_an_xbox_control.png");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+
+/* Keep Gamepad Viewer controls above the artwork so inputs remain detectable. */
+.controller.edit > *,
+.controller.edit .triggers,
+.controller.edit .bumpers,
+.controller.edit .sticks,
+.controller.edit .dpad,
+.controller.edit .abxy,
+.controller.edit .meta {
+  position: relative;
+  z-index: 1;
+}
+
+.controller.edit .button,
+.controller.edit .bumper,
+.controller.edit .trigger,
+.controller.edit .back,
+.controller.edit .start,
+.controller.edit .stick,
+.controller.edit .face {
+  box-shadow: 0 0 0 1px rgba(255, 35, 45, .55),
+              0 0 10px rgba(255, 0, 25, .24);
+}
+
+.controller.edit .button.pressed,
+.controller.edit .bumper.pressed,
+.controller.edit .trigger.pressed,
+.controller.edit .back.pressed,
+.controller.edit .start.pressed,
+.controller.edit .stick.pressed {
+  filter: brightness(1.7) drop-shadow(0 0 10px #ff241e);
+}
