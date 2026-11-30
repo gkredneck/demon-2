@@ -1,6 +1,6 @@
 /* Dark Demon Xbox skin — Gamepad Viewer 2 Beta
    Artwork: repository PNG supplied by the user.
-   Artwork enlarged to 200%.
+   Artwork enlarged by 75% and centered.
 */
 .controller.edit {
   position: relative;
@@ -10,7 +10,7 @@
   filter: drop-shadow(0 0 12px rgba(255, 0, 25, .42));
 }
 
-/* Full-controller artwork layer, enlarged to twice its original size */
+/* Full-controller artwork layer, enlarged by 75% and centered */
 .controller.edit::before {
   content: "";
   position: absolute;
@@ -18,9 +18,9 @@
   z-index: 0;
   pointer-events: none;
   background-image: url("https://raw.githubusercontent.com/gkredneck/demon-2/main/a_dark_dramatic_digital_render_of_an_xbox_control.png");
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
-  background-size: 200% 200%;
+  background-size: 175% 175%;
 }
 
 /* Keep Gamepad Viewer controls above the artwork so inputs remain detectable. */
