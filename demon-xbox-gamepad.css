@@ -1,15 +1,10 @@
 /* DEMON - Xbox controller skin for Gamepad Viewer
    Uses the existing controller artwork in this repository.
-   Load with the Xbox skin and editcss= pointing to this file.
 */
 .controller.xbox {
   background-image: url("https://raw.githubusercontent.com/gkredneck/demon-2/main/a_dark_dramatic_digital_render_of_an_xbox_control.png") !important;
-  background-position: center center !important;
+  background-position: calc(50% - 20px) calc(50% + 25px) !important;
   background-repeat: no-repeat !important;
-  background-size: 100% 100% !important;
-}
-
-/* Keep the controller artwork aligned and prevent clipping. */
-.controller.xbox {
+  background-size: 110% 110% !important;
   overflow: visible !important;
 }
