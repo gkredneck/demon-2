@@ -1,0 +1,67 @@
+/* Controller Bridge legacy-gpv Demon Xbox skin
+   Includes the GamePad Viewer base layout and the Demon artwork overlay.
+   Artwork sizing/position: 175% / center 300%.
+*/
+
+/* GamePad Viewer base variables and controller geometry. */
+@import url("https://raw.githubusercontent.com/AlexanderSkrock/GamePadViewer/master/git-variables.css");
+@import url("https://raw.githubusercontent.com/AlexanderSkrock/GamePadViewer/master/custom.css");
+
+/* Controller Bridge creates .controller.custom (not .controller.edit). */
+.controller.custom {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    isolation: isolate;
+    overflow: visible;
+    background: #080809 !important;
+    border-radius: 18px;
+    filter: drop-shadow(0 0 12px rgba(255, 0, 25, .42));
+}
+
+/* Demon artwork sits behind the live controls. */
+.controller.custom::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("https://raw.githubusercontent.com/gkredneck/demon-2/main/a_dark_dramatic_digital_render_of_an_xbox_control.png");
+    background-position: center 300%;
+    background-repeat: no-repeat;
+    background-size: 175% 175%;
+}
+
+/* Keep the GamePad Viewer control layers above the artwork.
+   Do not change their positioning: the base stylesheet positions them. */
+.controller.custom > .triggers,
+.controller.custom > .bumpers,
+.controller.custom > .arrows,
+.controller.custom > .abxy,
+.controller.custom > .sticks,
+.controller.custom > .dpad,
+.controller.custom > .meta {
+    z-index: 1;
+}
+
+.controller.custom .button,
+.controller.custom .bumper,
+.controller.custom .trigger,
+.controller.custom .back,
+.controller.custom .start,
+.controller.custom .stick,
+.controller.custom .face {
+    filter: drop-shadow(0 0 5px rgba(255, 0, 25, .35));
+}
+
+.controller.custom .button.pressed,
+.controller.custom .bumper.pressed,
+.controller.custom .trigger.pressed,
+.controller.custom .back.pressed,
+.controller.custom .start.pressed,
+.controller.custom .stick.pressed,
+.controller.custom .face.pressed {
+    filter: brightness(1.7) drop-shadow(0 0 10px #ff241e);
+}
